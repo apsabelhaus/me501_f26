@@ -9,7 +9,7 @@ clc;
 % numerical accuracy.
 format long g;
 
-disp('Eigenvalue assignment (pole placement) for an example 2x2 LTI continuous time system.')
+disp('Eigenvalue assignment (pole placement) for an example 2x2 LTI continuous time system, using place().')
 
 %% Setup: constants and initial conditions
 
@@ -27,30 +27,12 @@ x0 = [1; 1];
 
 %% Control gains 
 
-% We chose, arbitrarily, these eigenvalues and eigenvectors for the
-% closed-loop system:
-
+% We chose, arbitrarily, these eigenvalues for Acl:
 lambda_bar = [-1; -2];
-v1_bar = [1; 1];
-v2_bar = [1; -1];
 
-% Assemble as one matrix V, and we need its inverse:
-V = [v1_bar v2_bar]; % should be nxn
-Vinv = inv(V);
-
-% we'll also need inverse of B, calculate it once only because inverses are
-% computationally expensive:
-Binv = inv(B);
-
-% Calculation of input mode vector for mode 1:
-g1 = Binv*(A - eye(2)*lambda_bar(1)) * v1_bar
-
-% Calculation of input mode vector for mode 2:
-g2 = Binv*(A - eye(2)*lambda_bar(2)) * v2_bar
-
-% Assemble our gain matrix
-G = [g1 g2];
-K = G*Vinv
+% MATLAB has this function which implements the algorithm from:
+% Kautsky, J., N.K. Nichols, and P. Van Dooren, "Robust Pole Assignment in Linear State Feedback," International Journal of Control, 41 (1985), pp. 1129-1155.
+K = place(A, B, lambda_bar)
 
 disp('Closed loop A_cl with calculated K:')
 A_cl = A-B*K
