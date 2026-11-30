@@ -15,13 +15,9 @@ disp('ME 501 HW5 Q2b - simulating state feedback.')
 
 % We examined this A and B, not in controllable canonical form:
 
-A = [0 1 0;
-     1 1 1;
-     0 1 2];
+A = FILL_THIS_IN;
 
-B = [1;
-     0;
-     0];
+B = FILL_THIS_IN;
 
 % Choose an arbitrary initial condition (we should observe stability
 % regardless of initial condition)
@@ -29,25 +25,10 @@ x0 = [1; 1; 1];
 
 %% Control gains calculations
 
-%%%% Ackermann's formula
+% the gain matrix is:
+K = FILL_THIS_IN;
 
-Qinv = [1 0 -1;
-        0 1 -1;
-        0 0  1];
-
-% The characteristic equation with our A but the desired a_bar
-% coefficients is:
-phi_d = [13 20 9;
-         20 42 38
-         9  38 71];
-
-% the "row selector" vector is
-e3 = [0; 0; 1];
-
-% the gain matrix via this method is therefore:
-K = (e3')*Qinv*phi_d
-
-disp('Closed loop A_cl with Ackermanns formula:')
+disp('Closed loop A_cl:')
 A_cl = A-B*K
 [V_k, D_k] = eig(A_cl)
 
@@ -74,10 +55,10 @@ u_traj = zeros(1, n);
 % actual simulation! Use Forward Euler for now.
 for t=1:n
     % Calculate the control input at this time, u = -kx
-    u_t = -K*x_traj(:,t);
+    u_t = FILL_THIS_IN;
     u_traj(t) = u_t; % save for plotting later
     %%%%% DYNAMICS
-    bolddotx_t = A*x_traj(:,t) + B*u_t;
+    bolddotx_t = FILL_THIS_IN;
     % Forward Euler
     x_traj(:,t+1) = x_traj(:,t) + dt*bolddotx_t;
 end

@@ -15,44 +15,25 @@ disp('ME 501 HW5 Q3b - simulating state observer.')
 
 % We examined this A and B, not in controllable canonical form:
 
-A = [0 1 0;
-     1 1 1;
-     0 1 2];
+A = FILL_THIS_IN;
 
-B = [1;
-     0;
-     0];
+B = FILL_THIS_IN;
 
-C = [1 0 0];
+C = FILL_THIS_IN;
 
 % Choose an arbitrary initial condition (we should observe stability
 % regardless of initial condition)
 x0 = [1; 1; 1];
 
 % initial condition of the observer:
-xhat_0 = zeros(size(x0,1),1);
+xhat_0 = FILL_THIS_IN;
 
 %% Observer gains calculations
 
-%%%% Ackermann's formula
+% the gain matrix is:
+L = FILL_THIS_IN;
 
-Ninv = [1 0 0;
-        0 1 0;
-        -1 -1  1];
-
-% The characteristic equation with our A but the desired a_bar
-% coefficients is:
-phi_d = [5 9 6;
-         9 20 21;
-         6 21 35];
-
-% the "row selector" vector is
-e3 = [0; 0; 1];
-
-% the gain matrix via this method is therefore:
-L = phi_d*Ninv*e3
-
-disp('Closed loop observer A_co with Ackermanns formula:')
+disp('Closed loop observer A_co:')
 A_co = A-L*C
 [V_o, D_o] = eig(A_co)
 
@@ -93,10 +74,10 @@ for t=1:n
     x_traj(:,t+1) = x_traj(:,t) + dt*bolddotx_t;
     %%%%% OBSERVER
     % The output at this timestep is from the ground-truth states
-    y_t = C*x_traj(:,t);
+    y_t = FILL_THIS_IN;
     y_traj(t) = y_t;
     % The observer dynamics are:
-    bolddotxhat1_t = A*xhat_traj(:,t) + B*u_t + L*(y_t - C*xhat_traj(:,t));
+    bolddotxhat1_t = FILL_THIS_IN;
     % Forward Euler:
     xhat_traj(:,t+1) = xhat_traj(:,t) + dt*bolddotxhat1_t;
 end
